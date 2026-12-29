@@ -1,0 +1,31 @@
+# Appends one line to this repository's repairs results on every push to the measured branch:
+# the counts as of that head, computed by poisson-repairs from git and from GitHub's API.
+# The line goes to the branch poisson-repairs on origin, which holds that one file. Nothing is
+# sent anywhere else. https://github.com/poisson-labs/repairs
+name: Repairs results
+
+on:
+  push:
+    branches: ['main']
+
+jobs:
+  append:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # contents: write to push the results branch; pull-requests and issues: read for the
+    # Repairs lines and the numbers they name. Nothing else.
+    permissions:
+      contents: write
+      pull-requests: read
+      issues: read
+    # One run at a time, and a run that has started is never cancelled.
+    concurrency:
+      group: poisson-repairs
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: poisson-labs/repairs@e20dde79a41ebde8b86fac13186c1b2b447758fb
+        with:
+          branch: 'main'

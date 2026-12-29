@@ -1,0 +1,23 @@
+# Settings for poisson-repairs, read as committed at the head of the measured branch.
+# Every line is a comment, so every default holds. Remove the "# " of a line to set it.
+
+# [report]
+# window_days = 30  # the days a landing is given to be repaired, 1 to 3650
+# min_lines = 1     # the fewest rewritten lines the same-lines rule and candidates take
+
+# A process change to compare the rate across: one table each, later than the one before.
+# [[process_change]]
+# name = "review at merge"
+# at = 2027-01-04T00:00:00Z
+
+# Which paths are tests and CI, docs, or left out; any other path is product. A list given
+# here takes the place of the default one.
+# [paths]
+# ignore = []
+# tests_ci = ["tests/**", "test/**", "**/test_*.py", "**/*_test.py", "**/*_test.go",
+#             "**/conftest.py", ".github/**"]
+# docs = ["docs/**", "**/*.md", "**/*.rst", "LICENSE", "LICENSE.*", "NOTICE", "NOTICE.*"]
+
+# Which tags are releases.
+# [releases]
+# tag = 'v[0-9]+(\.[0-9]+){1,3}'
