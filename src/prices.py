@@ -3,4 +3,4 @@ def total(prices):
 
 
 def discounted(prices, share):
-    return total(prices) * share
+    return total(prices) * (1 - share)
