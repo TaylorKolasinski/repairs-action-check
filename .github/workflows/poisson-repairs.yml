@@ -6,7 +6,7 @@ name: Repairs results
 
 on:
   push:
-    branches: ['main']
+    branches: ['till']
 
 jobs:
   append:
@@ -28,4 +28,4 @@ jobs:
           fetch-depth: 0
       - uses: poisson-labs/repairs@2a610a3b036948aee23b0542dab26ef986f7a8be
         with:
-          branch: 'main'
+          branch: 'till'
