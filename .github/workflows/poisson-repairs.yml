@@ -26,6 +26,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
-      - uses: poisson-labs/repairs@b921c7ee49a21f65976360dbcbefb8cca75d3844
+      - uses: poisson-labs/repairs@ddcc99530f476b62a9276a9bf594a53754f0672a
         with:
           branch: 'main'
